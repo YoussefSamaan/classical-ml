@@ -37,6 +37,8 @@ The class report used an accuracy measure for regression. This revisit reports m
 
 ## Do the implementations agree?
 
+![Heating load error for the training mean and the two NumPy models](results/chart.svg)
+
 I passed the same training and validation arrays to both implementations in each of five grouped folds. Scores are unweighted fold means. Lower MAE and higher balanced accuracy are better.
 
 | Task and model | NumPy | Library | Predictions differing |
