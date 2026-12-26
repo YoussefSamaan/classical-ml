@@ -1,0 +1,6 @@
+Heating load DummyRegressor MAE 9.3765
+Heating load LinearRegression MAE 3.7312
+Heating load KNeighborsRegressor MAE 3.6063
+Bankruptcy DummyClassifier balanced accuracy 0.5
+Bankruptcy LogisticRegression balanced accuracy 0.9764
+Bankruptcy KNeighborsClassifier balanced accuracy 0.9966

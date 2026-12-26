@@ -1,0 +1,2 @@
+MAE linear / KNN [3.73121002 3.62169125]
+Balanced accuracy logistic / KNN [0.97295865 0.97640693]
