@@ -35,6 +35,25 @@ Both models missed five of 107 bankruptcy cases. The extra false alarm from logi
 
 The class report used an accuracy measure for regression. This revisit reports mean absolute error in heating-load units so the size of a miss is visible.
 
+## Do the implementations agree?
+
+I passed the same training and validation arrays to both implementations in each of five grouped folds. Scores are unweighted fold means. Lower MAE and higher balanced accuracy are better.
+
+| Task and model | NumPy | Library | Predictions differing |
+|---|---:|---:|---:|
+| Heating MAE · least squares | 3.7312 | 3.7312 | 0 / 768 |
+| Heating MAE · 5-NN | 3.6217 | 3.6177 | 158 / 768 |
+| Heating MAE · 5-NN with shared ordering | 3.6217 | 3.6217 | 0 / 768 |
+| Bankruptcy balanced accuracy · 5-NN | 97.64% | 97.64% | 0 / 250 |
+| Bankruptcy · logistic regression, PyTorch SGD | 97.30% | 97.30% | 0 / 250 |
+| Bankruptcy · logistic regression, scikit-learn L-BFGS | 97.30% | 97.64% | 1 / 250 |
+
+**Why the heating predictions differ.** Every disagreement occurred where neighbors five and six were tied to numerical precision. At that boundary, choosing a different building can change the average heating load. The standard scikit-learn brute-force search had a slight edge here. For a diagnostic check I supplied scikit-learn with ranks from NumPy’s stable distance sort. Uniform voting then matched throughout. That check shares the search order, so it only tests aggregation. Regression differences below 1e-8 are treated as agreement.
+
+**Why compare logistic regression twice?** PyTorch mirrors the handwritten update with zero initialization, mean binary cross entropy, 1,000 full-batch steps, learning rate 0.2 and no penalty. The separate scikit-learn run uses the same objective with a different optimizer. It changed one decision. That small difference does not establish a general advantage.
+
+[Comparison code](compare.py) · [Per-fold results](results/comparison.csv)
+
 ## Reproduce with Python 3.12
 
 Run from the project root on macOS or Linux.
@@ -52,6 +71,8 @@ unzip -p data/bankruptcy.zip > data/data.rar
 tar -xOf data/data.rar '*data.txt' > data/bankruptcy.csv
 python tabular.py data/energy.xlsx data/bankruptcy.csv
 python scratch.py data/energy.xlsx data/bankruptcy.csv
+python -m pip install -r requirements-compare.txt
+python compare.py data/energy.xlsx data/bankruptcy.csv
 python analyze.py data/energy.xlsx data/bankruptcy.csv
 python distributions.py data/energy.xlsx
 ```
