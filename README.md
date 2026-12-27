@@ -1,6 +1,6 @@
 # Heating demand and bankruptcy prediction
 
-Can a model predict the heating load of a building whose design it has never seen? I revisited my first machine learning project to see what changes when related examples stay together during evaluation.
+I compared linear regression and five-nearest-neighbor regression on buildings with unseen designs. I kept related buildings in the same fold to prevent information from leaking between training and evaluation.
 
 **Five nearest neighbors beat linear regression in four of five folds.** In the last fold, the error jumped to 7.61 against 5.37 for linear regression. Averaging the five scores makes the two models look almost interchangeable.
 
@@ -33,7 +33,7 @@ Both models missed five of 107 bankruptcy cases. The extra false alarm from logi
 [Energy Efficiency](https://doi.org/10.24432/C51307) by Tsanas and Xifara and [Qualitative Bankruptcy](https://doi.org/10.24432/C52889) from UCI. These commands use macOS tar with RAR support. Alternatively extract the comma-separated data.txt manually.
 
 
-The class report used an accuracy measure for regression. This revisit reports mean absolute error in heating-load units so the size of a miss is visible.
+The class report used an accuracy measure for regression. The analysis here reports mean absolute error in heating-load units so the size of a miss is visible.
 
 ## Do the implementations agree?
 
@@ -81,6 +81,6 @@ python distributions.py data/energy.xlsx
 
 ## About this project
 
-This is a revisit of a project I worked on at McGill University in COMP 551 with Maxim Boucher and Allison Mazurek. I implemented Task 2 and k-nearest neighbors, debugged the experiments and helped interpret the results.
+I worked on this project in COMP 551 at McGill University with Maxim Boucher and Allison Mazurek. I implemented Task 2 and k-nearest neighbors, debugged the experiments and helped interpret the results.
 
-The [original class write-up](research/writeup.pdf) and [submitted notebooks](research/notebooks/) are preserved as submitted. The Python scripts, tests and new figures are a later revisit. The installation steps above apply to those scripts. The notebooks retain their original paths and environment assumptions.
+The [original class write-up](research/writeup.pdf) and [submitted notebooks](research/notebooks/) are preserved as submitted. I added the Python scripts, tests and figures after the course. The installation steps above apply to those scripts. The notebooks retain their original paths and environment assumptions.
